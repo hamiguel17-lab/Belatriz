@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>supresa</title>
+    <style>
+        @media print { body { display: none; } }
+        
+        :root {
+            --neon-red: #ff003c;
+            --dark-bg: #050505;
+        }
+
+        /* Temas Base */
+        body.theme-normal { background-color: #000; color: #fff; font-family: Arial, sans-serif; }
+        body.theme-meloso { background-color: #1a0505; color: white; font-family: 'Poppins', sans-serif; }
+        body.theme-futurista { background-color: var(--dark-bg); color: white; font-family: 'Orbitron', sans-serif; }
+        
+        /* Seu Layout */
+        body.theme-ela { background-color: #000; color: white; font-family: 'Poppins', sans-serif; }
+        #bg-grid-ela {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            z-index: -2; opacity: 0.4;
+        }
+        
+        body.view-only #bg-grid-ela { display: grid; opacity: 1; z-index: 100; }
+        body.theme-ela #bg-grid-ela { display: grid; }
+        .bg-img { width: 100%; height: 100%; object-fit: cover; }
+
+        body { -webkit-user-select: none; user-select: none; margin: 0; transition: 0.5s; overflow-x: hidden; }
+
+        /* Telas */
+        #login-screen {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; width: 100%;
+        }
+        
+        #main-content { 
+            display: none; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 40px 10px;
+            width: 100%;
+        }
+
+        .container-box {
+            text-align: center; padding: 30px; border: 1px solid var(--neon-red);
+            background: rgba(0, 0, 0, 0.85); border-radius: 15px;
+            max-width: 400px; width: 85%; z-index: 10; margin-bottom: 20px;
+        }
+
+        .theme-selector { display: flex; gap: 5px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .theme-btn { padding: 8px; font-size: 10px; cursor: pointer; border: 1px solid #444; background: #222; color: #fff; }
+        .theme-btn.active { border-color: var(--neon-red); color: var(--neon-red); }
+        
+        #btn-fullscreen { border-color: #555; opacity: 0.5; cursor: not-allowed; }
+        #btn-fullscreen.enabled { border-color: var(--neon-red); opacity: 1; cursor: pointer; color: var(--neon-red); }
+
+        .mural { display: flex; flex-direction: column; align-items: center; gap: 25px; width: 100%; margin: 20px 0; }
+        .foto-card { width: 95%; max-width: 500px; border: 2px solid var(--neon-red); padding: 8px; background: #000; }
+        .foto-card img { width: 100%; height: auto; display: block; border-radius: 5px; }
+
+        input[type="text"], textarea {
+            background: #111; border: 1px solid var(--neon-red); color: white;
+            padding: 12px; margin: 10px 0; border-radius: 5px; width: 80%; text-align: center;
+        }
+        button { padding: 12px 25px; cursor: pointer; font-weight: bold; text-transform: uppercase; border: 1px solid var(--neon-red); background: transparent; color: white; transition: 0.3s; }
+        
+        .mensagem { background: rgba(0,0,0,0.85); padding: 25px; margin: 20px 0; max-width: 600px; line-height: 1.6; border-radius: 10px; text-align: center; border-left: 4px solid var(--neon-red); }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400&family=Poppins:wght@300&display=swap" rel="stylesheet">
+</head>
+<body class="theme-meloso" onclick="handleTripleClick()">
+
+    <div id="bg-grid-ela">
+        <img src="https://i.ibb.co/xKGqgKr9/Screenshot-20260222-021816-Instagram.jpg" class="bg-img">
+        <img src="https://i.ibb.co/Y4ZPmsKy/Screenshot-20260222-021849-Instagram.jpg" class="bg-img">
+        <img src="https://i.ibb.co/Kxpw7xnD/Screenshot-20260222-021942-Instagram.jpg" class="bg-img">
+        <img src="https://i.ibb.co/JF83ywR1/Screenshot-20260222-022032-Instagram.jpg" class="bg-img">
+        <img src="https://i.ibb.co/8n60p6md/Screenshot-20260222-022100-Instagram.jpg" class="bg-img">
+        <img src="https://i.ibb.co/1WDgdtq/Screenshot-20260222-022125-Instagram.jpg" class="bg-img">
+    </div>
+
+    <div id="login-screen">
+        <div class="container-box">
+            <h2 id="login-title">Nossa Amizade ❤️</h2>
+            <div class="theme-selector">
+                <button class="theme-btn active" onclick="changeTheme('meloso', this)">MELOSO</button>
+                <button class="theme-btn" onclick="changeTheme('normal', this)">NORMAL</button>
+                <button class="theme-btn" onclick="changeTheme('futurista', this)">FUTURISTA</button>
+                <button class="theme-btn" onclick="changeTheme('ela', this)">SEU LAYOUT</button>
+                <button id="btn-fullscreen" class="theme-btn" onclick="goFullscreen()">TELA CHEIA</button>
+            </div>
+            <input type="text" id="password" placeholder="SENHA">
+            <br><br>
+            <button onclick="checkPassword()">ENTRAR</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="mensagem extra-content">
+            <p>"Passamos por tantos momentos juntos, né? Dos dias de risadas intermináveis até aqueles dias cinzas onde o silêncio falou mais alto. Passar por aquele tempo sem nos falar foi difícil... que bom que você voltou."</p>
+        </div>
+
+        <div id="mural-fotos" class="mural"></div>
+
+        <div class="mensagem extra-content" style="border-left: none; border-right: 4px solid var(--neon-red);">
+            <p><strong>"Agora, abre a sua bolsa..."</strong></p>
+        </div>
+
+        <div class="container-box extra-content">
+            <h3>O que você acha que ganhou?</h3>
+            <textarea id="guess-input" placeholder="Seu palpite..."></textarea>
+            <br>
+            <button id="btn-guess" onclick="saveGuess()">ENVIAR RESPOSTA</button>
+            <p id="msg-guess" style="display:none; color:var(--neon-red); font-weight: bold; margin-top:10px;">RESPOSTA ENVIADA!</p>
+        </div>
+
+        <div class="container-box extra-content">
+            <h3>Gostou da surpresa?</h3>
+            <div id="final-btns">
+                <button onclick="saveFinal('SIM')">SIM</button>
+                <button onclick="saveFinal('NÃO')">NÃO</button>
+            </div>
+            <p id="msg-final" style="display:none; color:var(--neon-red); font-weight: bold; margin-top:10px;">RESPOSTA SALVA! ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const photos = [
+            "https://i.ibb.co/fd0rLrhF/Screenshot-20260223-090723-Instagram.jpg",
+            "https://i.ibb.co/HpLYywqQ/Screenshot-20260223-090553-Instagram.jpg",
+            "https://i.ibb.co/35w3mNLQ/Screenshot-20260223-090641-Instagram.jpg",
+            "https://i.ibb.co/tTjyWsyR/Screenshot-20260223-090707-Instagram.jpg",
+            "https://i.ibb.co/YBL3dXMF/Screenshot-20260223-090735-Instagram.jpg",
+            "https://i.ibb.co/B2PZw8Pw/Screenshot-20260223-090742-Instagram.jpg"
+        ];
+
+        let currentTheme = 'meloso';
+        let clickCount = 0;
+        let clickTimer;
+
+        function handleTripleClick() {
+            if (!document.body.classList.contains('view-only')) return;
+            clickCount++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 500);
+            if (clickCount === 3) {
+                document.body.classList.remove('view-only');
+                document.getElementById('login-screen').style.display = 'flex';
+                clickCount = 0;
+            }
+        }
+
+        function changeTheme(theme, btn) {
+            if(theme === 'ela') {
+                const p = prompt("Senha para o Seu Layout:");
+                if(p !== "16") return;
+                document.getElementById('btn-fullscreen').classList.add('enabled');
+            } else {
+                document.getElementById('btn-fullscreen').classList.remove('enabled');
+            }
+            currentTheme = theme;
+            document.body.className = 'theme-' + theme;
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function goFullscreen() {
+            if(currentTheme !== 'ela') return; 
+            document.getElementById('login-screen').style.display = 'none';
+            document.body.classList.add('view-only');
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById('password').value;
+            
+            if (pass === "133") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+                document.querySelectorAll('.extra-content').forEach(el => el.style.display = 'none');
+                loadMural();
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            if (pass === "01/06/2010" || pass === "01") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'flex';
+                document.querySelectorAll('.extra-content').forEach(el => el.style.display = 'block');
+                loadMural();
+                window.scrollTo(0, 0);
+            } else if (pass === "22") {
+                goFullscreen();
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function loadMural() {
+            const mural = document.getElementById('mural-fotos');
+            mural.innerHTML = '';
+            photos.forEach(src => {
+                mural.innerHTML += `<div class="foto-card"><img src="${src}"></div>`;
+            });
+        }
+
+        function saveGuess() {
+            document.getElementById('btn-guess').style.display = 'none';
+            document.getElementById('msg-guess').style.display = 'block';
+        }
+
+        function saveFinal(res) {
+            document.getElementById('final-btns').style.display = 'none';
+            document.getElementById('msg-final').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
